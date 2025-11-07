@@ -1,11 +1,15 @@
 import pandas as pd
 import numpy as np
 
-def dataset_loader(path):
+def dataset_loader(path, if_train):
     """
     Loads the dataset from the given path.
     """
     df = pd.read_csv(path)
+    if if_train:
+        df = df.iloc[2000:]
+    else:
+        df = df.head(2000)
     df = df.dropna()
     df = df.drop(columns=['id'])
     df['gender_encoded'] = df['gender'].astype('category').cat.codes
